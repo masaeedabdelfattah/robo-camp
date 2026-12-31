@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090817">
+<title>ROBO CAMP — Register</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">ROBO <b>CAMP</b></a><div class="row"><a class="btn sm" href="index.html" data-i18n="nav.home"></a><button class="btn sm" type="button" data-lang-toggle data-i18n="nav.lang"></button></div></header>
+<main class="narrow">
+<div id="form-view"><h1 data-i18n="reg.title"></h1><p class="muted" data-i18n="reg.sub"></p>
+<form id="form" class="glass panel" novalidate>
+<div class="field"><label for="name" data-i18n="f.name"></label><input id="name" name="name" type="text" autocomplete="name" maxlength="80"><small id="name-err"></small></div><div class="field"><label for="email" data-i18n="f.email"></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120"><small id="email-err"></small></div><div class="field"><label for="phone" data-i18n="f.phone"></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"><small id="phone-err"></small></div><div class="field"><label for="inst" data-i18n="f.inst"></label><input id="inst" name="inst" type="text" autocomplete="organization" maxlength="120"><small id="inst-err"></small></div>
+<div class="field"><label for="level" data-i18n="f.level"></label><select id="level" name="level"><option value="" data-i18n="f.choose"></option><option value="high_school" data-i18n="level.high_school"></option><option value="stem" data-i18n="level.stem"></option><option value="university" data-i18n="level.university"></option><option value="graduate" data-i18n="level.graduate"></option><option value="other" data-i18n="level.other"></option></select><small id="level-err"></small></div>
+<div class="field"><label for="notes" data-i18n="f.notes"></label><textarea id="notes" name="notes" rows="3" maxlength="500"></textarea></div>
+<p id="form-error" class="form-error" role="alert"></p>
+<button class="btn primary wide" id="submit" data-i18n="f.submit"></button></form></div>
+<div id="card-view" hidden><h1 id="card-heading" data-i18n="card.title"></h1><p class="muted" data-i18n="card.save"></p>
+<canvas id="card" width="720" height="1120"></canvas>
+<div class="row center"><button class="btn primary" id="dl-png" data-i18n="card.png"></button><button class="btn" id="dl-pdf" data-i18n="card.pdf"></button><button class="btn" id="copy-link" data-i18n="card.link"></button></div></div></main>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/env.js"></script>
+<script type="module" src="js/register.js"></script>
+</body>
+</html>

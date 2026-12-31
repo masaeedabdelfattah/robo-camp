@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090817">
+<title>ROBO CAMP — Admin</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<aside id="side"><a class="brand" href="index.html">ROBO <b>CAMP</b></a><nav><a href="#overview" data-route="overview" data-i18n="admin.overview"></a><a href="#members" data-route="members" data-i18n="admin.members"></a><a href="#attendance" data-route="attendance" data-i18n="admin.attendance"></a><a href="#analytics" data-route="analytics" data-i18n="admin.analytics"></a><a href="#reports" data-route="reports" data-i18n="admin.reports"></a><a href="#settings" data-route="settings" data-i18n="admin.settings"></a><a href="scanner.html" data-i18n="admin.scanner"></a></nav><div class="row"><button class="btn sm" type="button" data-lang-toggle data-i18n="nav.lang"></button><button class="btn sm" id="logout" data-i18n="logout"></button></div></aside>
+<div class="content"><header class="bar"><button class="btn sm" id="menu-btn" aria-expanded="false" data-i18n-label="nav.menu">☰</button><h1 id="page-title"></h1><span class="sync"><span id="dot"></span> <span id="sync-text"></span></span></header>
+<main id="view"><p class="muted" data-i18n="loading"></p></main></div>
+<dialog id="modal"></dialog>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/env.js"></script>
+<script type="module" src="js/admin/main.js"></script>
+</body>
+</html>

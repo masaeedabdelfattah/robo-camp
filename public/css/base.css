@@ -1,0 +1,51 @@
+/* Design system: tokens + shared components. Logical properties keep RTL/LTR automatic. */
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(../vendor/fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:600;font-display:swap;src:url(../vendor/fonts/cairo-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(../vendor/fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:800;font-display:swap;src:url(../vendor/fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(../vendor/fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:600;font-display:swap;src:url(../vendor/fonts/cairo-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(../vendor/fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:800;font-display:swap;src:url(../vendor/fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Orbitron;font-weight:600;font-display:swap;src:url(../vendor/fonts/orbitron-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Orbitron;font-weight:800;font-display:swap;src:url(../vendor/fonts/orbitron-latin-800-normal.woff2) format('woff2')}
+:root{--bg:#090817;--bg2:#12102A;--purple:#8B5CF6;--blue:#38BDF8;--cyan:#22D3EE;--white:#F8FAFC;--muted:#A9A7C7;
+ --line:rgba(139,92,246,.25);--ok:#34D399;--warn:#FBBF24;--bad:#FB7185;--grad:linear-gradient(120deg,#8B5CF6,#38BDF8 60%,#22D3EE);--radius:18px;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--white);line-height:1.7;min-height:100vh;
+ background-image:radial-gradient(60rem 40rem at 85% -10%,rgba(139,92,246,.18),transparent 70%),radial-gradient(50rem 40rem at -10% 60%,rgba(34,211,238,.10),transparent 70%)}
+a{color:var(--cyan);text-decoration:none}
+img,svg,canvas,video{max-width:100%}
+.brand{font-family:Orbitron,Cairo,sans-serif;font-weight:800;letter-spacing:.08em;color:var(--white);direction:ltr;white-space:nowrap}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:Orbitron,monospace;direction:ltr;unicode-bidi:isolate;letter-spacing:.04em;white-space:nowrap}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(12px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.5rem 1.3rem;border-radius:12px;border:1px solid var(--line);
+ background:rgba(255,255,255,.04);color:var(--white);font:600 1rem Cairo,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.primary{background:linear-gradient(120deg,#7C3AED,#2563EB 70%,#0E7490);border:0;box-shadow:0 8px 30px rgba(139,92,246,.4)}
+.btn.sm{min-height:36px;padding:.15rem .8rem;font-size:.875rem}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(9,8,23,.7);color:var(--white);font:400 1rem Cairo,sans-serif}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--purple)}
+input[type=email],input[type=tel],input[type=password],input[type=url]{direction:ltr;text-align:start}
+select option{background:var(--bg2)}
+label{display:block;font-weight:600;margin-bottom:.3rem;font-size:.92rem}
+.field{margin-bottom:1rem}
+.field small{display:block;color:var(--bad);min-height:1.2em;font-size:.82rem}
+[aria-invalid=true]{border-color:var(--bad)}
+.badge{display:inline-block;padding:.05rem .65rem;border-radius:99px;border:1px solid currentColor;font-size:.8rem;white-space:nowrap}
+.badge.ok,.badge.confirmed{color:var(--ok)}.badge.bad,.badge.cancelled{color:var(--bad)}.badge.registered{color:var(--blue)}.badge.muted{color:var(--muted)}
+.setup{margin:1rem auto;max-width:720px;padding:1rem 1.4rem;border-color:var(--warn)}
+.setup strong{color:var(--warn)}
+#toasts{position:fixed;inset-block-end:1rem;inset-inline:1rem;display:grid;justify-items:center;gap:.5rem;z-index:90;pointer-events:none}
+.toast{background:var(--bg2);border:1px solid var(--ok);border-radius:12px;padding:.6rem 1.2rem;box-shadow:0 10px 30px #0008}
+.toast.bad{border-color:var(--bad)}
+.muted{color:var(--muted)}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem clamp(1rem,4vw,3rem)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
